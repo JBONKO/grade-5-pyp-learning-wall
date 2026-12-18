@@ -10,6 +10,7 @@
 import type { Week } from "./journey";
 import * as tradeSystems from "./units/trade-systems";
 import * as matterMaterials from "./units/matter-materials";
+import * as sustainability from "./units/sustainability";
 
 export type ArcStep = {
   id: string;
@@ -45,6 +46,21 @@ export const unitsIntro =
   "The PYP Exhibition wall came first. This year every Unit of Inquiry (UOI) gets its own wall, written up week by week while the unit runs.";
 
 export const units: Unit[] = [
+  {
+    slug: "sustainability",
+    eyebrow: "Unit 3 · 2026–27 · Grade 5",
+    title: "Sustainability",
+    centralIdea: "Sustainable choices are determined by a variety of factors.",
+    concepts: ["Causation", "Perspective", "Responsibility"],
+    status: "in progress",
+    summary:
+      "Individual wildlife research spaces and classroom energy stations. Follow the questions, wall cards and research adjustments across Weeks 1–4.",
+    intro:
+      "Our Unit 3 walls have become working research spaces. In UOI, students have focused on animal and wildlife questions. In English, they are researching energy choices for our school. Both subjects ask students to choose relevant facts, check sources and explain evidence in their own words. Our SDG focus includes 7, 14 and 15: energy, oceans, forests and wildlife. Students have written four wall cards so far, supported by Cornell notes, research packs, a Magic School research room and classroom information posters. This record follows the first four weeks as the work develops.",
+    coverImage: "/images/unit3-wk2-wall-overview.jpg",
+    arc: sustainability.arc,
+    weeks: sustainability.weeks,
+  },
   {
     slug: "matter-materials",
     eyebrow: "Unit 2 · 2026–27 · Grade 5",
@@ -119,10 +135,13 @@ export function unitHref(unit: Unit) {
   return unit.href ?? `/units/${unit.slug}`;
 }
 
-// "Complete" or "In progress · Week 5 of 7", from the weeks documented so far.
+// Show a total only when the arc includes weeks still to come.
 export function unitStatus(unit: Unit) {
   if (unit.status === "complete") return "Complete";
   const done = unit.weeks?.length ?? 0;
   const total = unit.arc?.length ?? done;
-  return total > 0 ? `In progress · Week ${done} of ${total}` : "In progress";
+  if (done === 0) return "In progress";
+  return total > done
+    ? `In progress · Week ${done} of ${total}`
+    : `In progress · ${done} ${done === 1 ? "week" : "weeks"} documented`;
 }
