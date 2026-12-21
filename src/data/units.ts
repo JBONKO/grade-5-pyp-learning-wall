@@ -57,7 +57,7 @@ export const units: Unit[] = [
       "Individual wildlife research spaces and classroom energy stations. Follow the questions, wall cards and research adjustments across Weeks 1–4.",
     intro:
       "Our Unit 3 walls have become working research spaces. In UOI, students have focused on animal and wildlife questions. In English, they are researching energy choices for our school. Both subjects ask students to choose relevant facts, check sources and explain evidence in their own words. Our SDG focus includes 7, 14 and 15: energy, oceans, forests and wildlife. Students have written four wall cards so far, supported by Cornell notes, research packs, a Magic School research room and classroom information posters. This record follows the first four weeks as the work develops.",
-    coverImage: "/images/unit3-wk2-wall-overview.jpg",
+    coverImage: "/images/unit3-wk3-developing-wall-cards.jpg",
     arc: sustainability.arc,
     weeks: sustainability.weeks,
   },
